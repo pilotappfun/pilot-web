@@ -5,6 +5,7 @@ panel:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M9 3v18',
 new:'M12 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M10 14l1-4 8-8 3 3-8 8z',
 search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
 Research:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2.5 5.5L8 16l2.5-5.5z',
+Usage:'M3 20h18M5 16v-4m7 4V4m7 12V8',
 Activity:'M2 12h5l3-9 4 18 3-9h5',
 Library:'M4 4v16M9 4v16M14 5l5 15',
 Connections:'M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3',
@@ -43,7 +44,7 @@ function log(type,msg,q){db.events.unshift({type,msg,q,t:Date.now()});db.events.
 function nav(){
 body.classList.toggle('light',db.light);body.classList.toggle('pauseFlight',!!db.paused)
 rail.innerHTML='<div class="brand"><button type="button" class="brandHome" data-a="New chat" aria-label="Pilot · New chat">'+logo+'Pilot</button><a class="pilotSocial" href="https://x.com/_pilotapp" target="_blank" rel="noopener noreferrer" title="@_pilotapp on X" aria-label="Pilot on X, @_pilotapp (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></svg></a>'+btn('rail','close','','mobile icon end','Close navigation')+'</div>'+
-['New chat','Research','Library','Activity'].map((x,i)=>btn(x,i?x:'new',x+(i?'':'<kbd>Alt J</kbd>'),'nav '+(view===x?'active':''))).join('')+
+['New chat','Research','Library','Activity','Usage'].map((x,i)=>btn(x,i?x:'new',x+(i?'':'<kbd>Alt J</kbd>'),'nav '+(view===x?'active':''))).join('')+
 (cloudSite&&identity?btn('historyCloud','folder','Saved chats','nav'):'')+sidebarTools()+
 btn('Download','download','Get Pilot for Windows','nav '+(view==='Download'?'active':''))+
 btn('Extension','extension','Pilot Extension<small>Coming soon</small>','nav extLink '+(view==='Extension'?'active':''))+
@@ -103,8 +104,9 @@ sizeWord();wave()
 let t=$('.home textarea');t.form.onsubmit=e=>{e.preventDefault();act('submit')};t.oninput=()=>{chatDraft=t.value;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();act('submit')}}
 }
-const routes={'#terms':'Terms of Service','#privacy':'Privacy Notice','#help':'Help & Support','#extension':'Extension','#download':'Download'}
+const routes={'#usage':'Usage','#terms':'Terms of Service','#privacy':'Privacy Notice','#help':'Help & Support','#extension':'Extension','#download':'Download'}
 function go(v){
+if(view==='Usage'&&typeof meterStop==='function')meterStop()
 $('.extFilm video')?.release?.()
 if(view==='Pilot AI'&&v!=='Pilot AI')leaveConversation()
 const hash=Object.keys(routes).find(key=>routes[key]===v)
@@ -125,6 +127,7 @@ const ext=(url,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">
 const dex='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 2l11 5h6l11-5-4 8 2 9-5-3 2 10-6-4-3 8-3-8-6 4 2-10-5 3 2-9zm5 7q2 11 9 4 7 7 9-4l-9 4z"/><path fill="var(--side)" d="M7 9l8 4q-6 5-8-4m18 0-8 4q6 5 8-4M14 16l2 5 2-5-2-2z"/></svg>'
 const service=(k,h,p,right,detail='')=>`<div class="service"><div class="row"><span class="tile">${k}</span><div class="grow"><h3>${h}</h3><small>${p}</small></div>${right}</div>${detail?'<details><summary>Access details</summary>'+detail+'</details>':''}</div>`
 function content(){
+if(view==='Usage'){usagePage();return}
 if(Object.hasOwn(infoPages,view)){renderInfo(view);return}
 if(view==='Pilot AI'){conversationPage();return}
 if(view==='Extension'){extensionPage();return}
@@ -235,7 +238,7 @@ case 'account':case 'access':accountAction(id);break
 case 'replay':go('New chat');startEntry();break
 case 'New chat':chatDraft='';assistantClient?.clear();cancel();mode='Token lookup';draft=second='';go(a);$('.composer textarea').focus();break
 case 'Library':case 'Activity':tab=a==='Library'?'Watchlist':'All';go(a);break
-case 'Extension':case 'Download':case 'Connections':case 'Research':go(a);break
+case 'Usage':case 'Extension':case 'Download':case 'Connections':case 'Research':go(a);break
 case 'allow':permission(null);break
 case 'yes':allowed=true;log('Access','Allowed public research for this tab');nav();if(pending)lookup();else content();break
 case 'disable':cancel();allowed=false;log('Access','Disconnected DEX Screener');nav();content();break

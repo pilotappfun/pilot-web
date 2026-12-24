@@ -1,0 +1,39 @@
+.usagePage{max-width:760px;padding:0 6px}
+.usagePage #content{display:block}
+.usagePage h1{margin-bottom:4px}
+.meterIntro,.uTop,.uReset,.uCounts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.meterIntro{margin-bottom:20px}
+#uRefresh{font-size:13px;padding:7px 13px}
+#uRefresh[hidden]{display:none}
+#uRefresh svg{width:15px;height:15px}
+.uMeter{background:linear-gradient(115deg,var(--panel),var(--hover));padding:26px 28px;border:1px solid var(--edge);border-radius:21px;min-height:212px}
+.usagePage h2{color:var(--ink);font-size:18px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;line-height:1.3;margin:0}
+.uTop>span{font-size:13px}
+.uMeter .uTop span,#uStatus{background:var(--tint);padding:4px 11px;border-radius:30px;color:var(--ink)}
+.uNumber{font-size:50px;font-weight:600;letter-spacing:-.06em;line-height:1.2;margin:14px 0 18px;font-variant-numeric:tabular-nums}
+.uNumber span{color:var(--mut);font-size:25px;letter-spacing:-.03em;font-weight:400}
+.uTrack{display:flex;gap:5px;margin-bottom:14px}
+.uTrack i{flex:1;height:10px;background:var(--edge);border-radius:4px}
+.light .uTrack i{background:var(--line)}
+.uTrack i.taken{background:var(--ink)}
+.uBenefit,.uLocal{padding:30px 2px;border-bottom:1px solid var(--line)}
+.usagePage #content p{font-size:15px;color:var(--mut);max-width:66ch;line-height:1.6;margin:12px 0}
+.uBenefit strong,.uCounts b{color:var(--ink)}
+.uBenefit .pilotMark{width:25px;height:25px}
+.usagePage summary{font-size:14px}
+#uWallet,#uHint{font-size:14px;overflow-wrap:anywhere}
+#uWallet:not(:empty),#uHint:not(:empty){padding:6px 0 10px}
+#uProviders{display:flex;flex-wrap:wrap;gap:8px}
+.uGrid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;margin:24px 0;align-items:center}
+.uGrid strong{font-size:27px;font-weight:600;margin-right:3px}
+.usagePage #content .uGrid p{font-size:14px;margin:4px 0}
+.uBars{display:flex;gap:6px;align-items:end;justify-content:space-between}
+.uBars div{display:grid;justify-items:center;gap:5px;min-width:0;font-size:12px;color:var(--mut)}
+.uBars i{background:var(--mut);border-radius:3px;width:18px}
+.uBars div:last-child i{background:var(--ink)}
+.uBars small{font-size:12px}
+.uCounts{justify-content:flex-start;gap:18px}
+.uCounts .outline{margin-left:auto;font-size:13px}
+.uCounts b{margin-left:4px}
+.uLimits{margin-top:23px}
+@media(max-width:600px){.uMeter{padding:18px 16px;min-height:0}.uGrid{grid-template-columns:1fr;gap:16px}.uReset,.uTop>span{font-size:12px}.uReset{gap:4px 10px}.uCounts{gap:10px}.uBenefit,.uLocal{padding:24px 0}.usagePage h2{font-size:17px}.uBars{min-height:88px}.uNumber{font-size:43px}}

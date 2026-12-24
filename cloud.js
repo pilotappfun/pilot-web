@@ -3,7 +3,7 @@ const cloudSite=location.origin==='https://pilotapp.fun'&&window.self===window.t
 const serviceURL='https://bilqiioybtppukkwspev.supabase.co/functions/v1/pilot'
 window.addEventListener('pagehide',()=>{if(sessionKey)endSession()})
 let sessionKey='',userID=0,thread=null,streaming=null,chatSequence=0,saveChat=false,remember=false,share=false,loginFlow=null
-const problems={limit:'The beta message limit was reached.',credits:'OpenAI is at its usage limit. Please try later.',invalid:'Check your message length and remove any secrets.',session_required:'Please sign in again.',gone:'This chat has been deleted.',conflict:'This chat changed or reached 40 replies. Reopen it or start a new chat.',memory_conflict:'Your memory changed. Reopen Memory to review it.',profile_conflict:'Your profile changed on another device.',capacity:'The beta is full.',auth_failed:'GitHub could not complete sign-in. Check the callback and app settings.',auth_setup:'GitHub sign-in is awaiting configuration.',ai_setup:'OpenAI is not connected yet.',provider:'OpenAI could not complete this request.',interrupted:'The response stopped early.',full:'Your 30 saved chats are full. Delete one or switch to temporary chat.',unsaved:'The reply was received but could not be saved. Reopen the chat before sending again.'}
+const problems={limit:'The beta message limit was reached. Open Usage to check your allowance.',credits:'OpenAI is at its usage limit. Please try later.',invalid:'Check your message length and remove any secrets.',session_required:'Please sign in again.',gone:'This chat has been deleted.',conflict:'This chat changed or reached 40 replies. Reopen it or start a new chat.',memory_conflict:'Your memory changed. Reopen Memory to review it.',profile_conflict:'Your profile changed on another device.',capacity:'The beta is full.',auth_failed:'GitHub could not complete sign-in. Check the callback and app settings.',auth_setup:'GitHub sign-in is awaiting configuration.',ai_setup:'OpenAI is not connected yet.',provider:'OpenAI could not complete this request.',interrupted:'The response stopped early.',full:'Your 30 saved chats are full. Delete one or switch to temporary chat.',unsaved:'The reply was received but could not be saved. Reopen the chat before sending again.'}
 function explain(e){return problems[e.message]||'Pilot couldn’t connect. Check your connection and try again.'}
 async function cloud(op,data={},signal){
  const sk=sessionKey
@@ -22,7 +22,7 @@ function discardThread(){
 }
 function endSession(){
  discardThread();sessionKey='';userID=0;saveChat=remember=share=false;chatDraft=''
- modal.close();$('#liveThread')?.remove();setAccount(null);nav()
+ modal.close();$('#liveThread')?.remove();setAccount(null);nav();if(view==='Usage')usagePage()
 }
 function cloudError(e){toast(explain(e))}
 function accountSheet(){
@@ -65,7 +65,7 @@ async function startLogin(button,info){
    sessionKey=a.token;userID=a.id
    const account=await cloud('account')
    if(loginFlow?.channel!==channel||!modal.open||!button.isConnected){endSession();return}
-   stop();modal.close();const unsent=$('#aiDraft')?.value||'';discardThread();saveChat=remember=share=false;initialQuestion=unsent;$('#liveThread')?.remove();setAccount(account);toast('Signed in as @'+a.login)
+   stop();modal.close();const unsent=$('#aiDraft')?.value||'';discardThread();saveChat=remember=share=false;initialQuestion=unsent;$('#liveThread')?.remove();setAccount(account);if(view==='Usage')usagePage();toast('Signed in as @'+a.login)
   }catch(e){sessionKey='';userID=0;info.textContent=explain(e);stop()}
  }
  const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))))
