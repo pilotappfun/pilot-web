@@ -171,14 +171,25 @@ function renderDownload(){
  <button type="button" class="primary get" disabled aria-describedby="buildState">${windowsLogo} Download for Windows</button>
  <small id="buildState">Windows beta · Coming soon</small><small class="buildInfo">We’re finishing sign-in and AI for Windows.</small></div>
  <button type="button" class="preview" aria-label="Enlarge Pilot desktop screenshot"><img class="desktopShot" alt="Pilot for Windows conversation preview"><span>${icon('expand')}</span></button></div>
- <details class="install"><summary>Setup and package details</summary>
- <p>Pilot is a Windows desktop app built with .NET Framework and WPF. The preview shows an earlier build. The release package and installation instructions will appear here when the download is ready.</p></details>
+
+ <section class="productGuide">
+ <h2>From a mint to a research note</h2>
+ <ol>
+ <li><h3>Start with the mint address</h3><p>Two tokens can share a name and ticker. Look up the full Solana mint and check the pair before you open the chart.</p></li>
+ <li><h3>Compare the pools</h3><p>Open the hourly chart and compare volume with available liquidity. If one pool shows a sudden move, check whether another pool for the same mint moved with it.</p></li>
+ <li><h3>Keep a record on your PC</h3><p>Save the mint, pool address and time of the move in a note. Add the question you want to revisit, such as whether volume held up over the next hour.</p></li>
+ </ol></section>
  <div class="groupTitle">Included in the Windows build</div>
  ${service(icon('Research'),'Solana research','Look up pools, open hourly charts and inspect public wallet history. No wallet signing or trading.','')}
  ${service(icon('mic'),'Voice','Check your microphone and test Windows speech. Voice transcription requires a connected service and your approval.','')}
  ${service(icon('chip'),'Custom AI','Ask about Solana pools, liquidity and token launches. Chat is live on the web. Windows integration is in progress.','')}
  ${service(icon('screen'),'Window permissions','Choose a window and enable snapshots or navigation separately. Model-guided actions require a connected service and individual approval. Take over revokes access.','')}
- <p>Your desktop library stays on your PC. Cross-device library sync is not available yet.</p>`
+ <section class="productGuide productFaq"><h2>Before you install</h2>
+ <details><summary>Setup and package details</summary><p>Pilot is built for Windows using WPF and .NET Framework. The screenshot shows an earlier build. We’ll list the supported Windows versions, package and installation steps here when the beta is ready.</p></details>
+ <details><summary>Can I use the same library on the web?</summary><p>The Windows library stays on your PC. Desktop library sync isn’t available yet. Keep a separate copy of important notes before switching devices.</p></details>
+ <details><summary>What does Take over do?</summary><p>Take over revokes Pilot’s access to the selected window. If you only need to discuss what’s visible, leave navigation off. Close any sensitive windows before sharing a snapshot.</p></details>
+ <details><summary>Can Pilot sign a transaction?</summary><p>No. Pilot is for research. It doesn’t sign transactions, place trades or need a recovery phrase. Never share private keys in a chat or screenshot.</p></details></section>
+ <div class="productNext"><div><h2>Start on the web</h2><p>Look up a Solana mint while the Windows beta is in development.</p></div>${btn('Research','Research','Open Research','outline')}</div>`
  updateShot()
  win.querySelector('.preview').onclick=()=>{
    popup('Pilot for Windows','<img class="fullShot" src="'+$('.desktopShot').src+'" alt="Earlier Windows app conversation screen">')
@@ -200,9 +211,35 @@ function extensionPage(){
  <figcaption id="extCaption"><span>Concept preview · Simulated data</span>
  <div class="filmTools"><button class="outline" type="button" id="extPlay">Play preview</button><button type="button" class="outline" id="extFull" aria-label="Full screen" hidden>${icon('expand')}</button></div></figcaption>
  </figure>
- <div class="extInfo"><h2>Keep the chart in view.</h2><div><p>In this concept, you choose a chart to share. Pilot opens at the top of the tab, highlights the candle and explains what changed.</p>
- <small>The extension isn’t available yet. You can research Solana tokens on the web today.</small>
- <div>${btn('Research','Research','Open Research','outline')}</div></div></div>`
+ <section class="productGuide"><h2>Keep the chart in view</h2>
+ <ol>
+ <li><h3>Choose what to share</h3><p>The concept starts with a chart you select. Pilot opens at the top of the tab so you can still see the candles, volume bars and trade history.</p></li>
+ <li><h3>Ask about a specific move</h3><p>In the preview, the question is “What stands out on that candle?” Pilot marks the one-minute candle and the volume bar directly below it.</p></li>
+ <li><h3>Check the answer against the chart</h3><p>The highlighted bar is four times as tall as the previous one. The following bars are smaller. That distinction matters when you’re checking how long a spike lasted.</p></li>
+ </ol></section>
+ <section class="productGuide"><h2>A closer look at the demo</h2>
+ <p>Pick a follow-up question to see a sample answer using the simulated chart.</p>
+ <div class="chartTopics" role="group" aria-label="Sample chart questions">
+ <button type="button" aria-pressed="true">Volume</button><button type="button" aria-pressed="false">Price action</button><button type="button" aria-pressed="false">Wallets</button></div>
+ <div class="chartReply" aria-live="polite" aria-atomic="true"></div></section>
+ <section class="productGuide productFaq"><h2>About the extension</h2>
+ <details><summary>Does this page read my browser tabs?</summary><p>No. The preview is a recorded animation with simulated data. Playing it gives Pilot no access to your tabs. We’ll explain the extension’s exact permissions before it becomes available.</p></details>
+ <details><summary>Will it work with Axiom?</summary><p>The demo uses an illustrated Axiom screen to show how Pilot could sit above a chart. Supported sites haven’t been confirmed. This preview doesn’t connect to an Axiom account.</p></details>
+ <details><summary>Can the extension trade for me?</summary><p>No. The concept is limited to research. Pilot doesn’t place orders, sign transactions or ask for your recovery phrase.</p></details>
+ <details><summary>Where can I install it?</summary><p>There’s no public Chrome release yet. When it’s ready, the button at the top of this page will link to the official listing.</p></details></section>
+ <div class="productNext"><div><h2>Research a token today</h2><p>Use a public Solana mint to find pools in Pilot on the web.</p></div>${btn('Research','Research','Open Research','outline')}</div>`
+ const examples=[
+ ['Did the higher volume last?','Only for a minute in this example. The next few bars drop back toward their earlier range. Switch to a longer interval to see how much that minute changed the hourly total.'],
+ ['Did price hold the whole move?','The red candle immediately after the jump gives back part of the gain. The next candles settle above the level where the jump started.'],
+ ['Was that a single large buyer?','The chart combines trades into one bar. To check whether one wallet dominated the move, you’d need individual swaps from that minute and their public wallet addresses.']
+ ]
+ const topics=page.querySelectorAll('.chartTopics button'),reply=page.querySelector('.chartReply')
+ function explain(i){
+  topics.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  reply.innerHTML='<h3>'+examples[i][0]+'</h3><p>'+examples[i][1]+'</p>'
+ }
+ topics.forEach((b,i)=>b.onclick=()=>explain(i))
+ explain(0)
  const video=page.querySelector('video'),toggle=$('#extPlay')
  const full=page.querySelector('#extFull')
  if(document.fullscreenEnabled&&video.requestFullscreen||video.webkitEnterFullscreen){
