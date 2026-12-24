@@ -98,19 +98,20 @@ main.innerHTML=`<div class="home"><a href="#download" class="flightNotice" data-
 <div class="tools">${btn('plus','plus','','plus','Add to workspace')}${btn('mode','chip','Pilot'+icon('down'),'mode')}${btn('submit','up','','end send','Send message')}</div></form>
 
 <div class="chips">${btn('Research','Research','Explore tokens','')}${btn('compare','compare','Compare tokens','')}${btn('note','note','New note','')}</div></div>
-<footer>Public data by request · ${cloudSite?"Private chats · No wallet access":hosted?"AI requires approval. No browser control.":"AI is offline · Computer control requires Windows."}</footer></div>`
+</div>`
 sizeWord();wave()
 let t=$('.home textarea');t.form.onsubmit=e=>{e.preventDefault();act('submit')};t.oninput=()=>{chatDraft=t.value;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();act('submit')}}
 }
-const routes={'#extension':'Extension','#download':'Download'}
+const routes={'#terms':'Terms of Service','#privacy':'Privacy Notice','#help':'Help & Support','#extension':'Extension','#download':'Download'}
 function go(v){
 $('.extFilm video')?.release?.()
 if(view==='Pilot AI'&&v!=='Pilot AI')leaveConversation()
 const hash=Object.keys(routes).find(key=>routes[key]===v)
 if(hash&&location.hash!==hash)history.pushState(null,'',hash)
 if(!hash&&Object.hasOwn(routes,location.hash))history.replaceState(null,'',location.pathname+location.search)
-view=v;filter='';nav();if(mq.matches&&body.classList.contains("open"))sidebar(false)
+view=v;filter='';nav();
+document.querySelectorAll('.siteFoot a').forEach(a=>{a.target=v==='Pilot AI'?'_blank':'_self';a.rel='noopener noreferrer';if(routes[a.hash]===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(mq.matches&&body.classList.contains("open"))sidebar(false)
 main.scrollTop=0;document.title='Pilot · '+v
 if(v==='New chat')home()
 else{main.innerHTML='<div class="page"><h1>'+v+'</h1><div id="content"></div></div>';content()}
@@ -124,6 +125,7 @@ const ext=(url,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">
 const dex='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 2l11 5h6l11-5-4 8 2 9-5-3 2 10-6-4-3 8-3-8-6 4 2-10-5 3 2-9zm5 7q2 11 9 4 7 7 9-4l-9 4z"/><path fill="var(--side)" d="M7 9l8 4q-6 5-8-4m18 0-8 4q6 5 8-4M14 16l2 5 2-5-2-2z"/></svg>'
 const service=(k,h,p,right,detail='')=>`<div class="service"><div class="row"><span class="tile">${k}</span><div class="grow"><h3>${h}</h3><small>${p}</small></div>${right}</div>${detail?'<details><summary>Access details</summary>'+detail+'</details>':''}</div>`
 function content(){
+if(Object.hasOwn(infoPages,view)){renderInfo(view);return}
 if(view==='Pilot AI'){conversationPage();return}
 if(view==='Extension'){extensionPage();return}
 if(view==='Download'){renderDownload();return}

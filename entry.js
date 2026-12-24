@@ -199,11 +199,11 @@ function startEntry(afterReveal){
   play()
 }
 
-if(loginReturn()){}else if(returnStatus){
+if(returnStatus){
  history.replaceState(null,'',location.pathname)
  openAccount(['complete','invalid','denied','failed','not_allowed'].includes(returnStatus)?returnStatus:'invalid')
 }else if(view==='New chat')startEntry(showStartupUpdates)
-else showStartupUpdates()
+else if(!Object.hasOwn(infoPages,view))showStartupUpdates()
 
 if(hosted&&!returnStatus)window.addEventListener('pageshow',()=>setTimeout(refreshProfile,2800),{once:true})
 
