@@ -22,7 +22,7 @@ function discardThread(){
 }
 function endSession(){
  discardThread();sessionKey='';userID=0;saveChat=remember=share=false;chatDraft=''
- modal.close();setAccount(null);nav()
+ modal.close();$('#liveThread')?.remove();setAccount(null);nav()
 }
 function cloudError(e){toast(explain(e))}
 function accountSheet(){
@@ -65,7 +65,7 @@ async function startLogin(button,info){
    sessionKey=a.token;userID=a.id
    const account=await cloud('account')
    if(loginFlow?.channel!==channel||!modal.open||!button.isConnected){endSession();return}
-   stop();modal.close();discardThread();setAccount(account);toast('Signed in as @'+a.login)
+   stop();modal.close();const unsent=$('#aiDraft')?.value||'';discardThread();saveChat=remember=share=false;initialQuestion=unsent;$('#liveThread')?.remove();setAccount(account);toast('Signed in as @'+a.login)
   }catch(e){sessionKey='';userID=0;info.textContent=explain(e);stop()}
  }
  const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))))
@@ -144,8 +144,7 @@ function drawCloud(){
  mode();memoryToggle()
  if(thread?.messages?.length)for(const msg of thread.messages){const row=bubble(msg.role,msg.content);if(msg.role==='assistant')renderAnswer(row.querySelector('p'),msg.content)}
  else if(ask){
-  if(!identity&&initialQuestion){const q=bubble('user',ask);q.classList.add('draftTurn');q.querySelector('.turnTools').prepend(document.createTextNode('Not sent  '))}
-  else insert(ask)
+  insert(ask)
  }else{
   log.innerHTML='<div class="chatEmpty">'+logo+'<h2>What’s on your radar?</h2><p>Bring a pool from Research or start with a question.</p></div>'
   for(const prompt of ['What makes a Solana launch look organic?','How can volume be high but liquidity so thin?']){
@@ -154,24 +153,22 @@ function drawCloud(){
  }
  if(!identity){
   save.hidden=$('#useMemo').hidden=true
-  $('#scope').textContent='Your draft stays in this tab until you send it.'
-  access.innerHTML='<button class="primary" id="loginChat">Sign in to chat</button><button class="outline" data-a="Research">Explore tokens</button>'
-  $('#loginChat').onclick=accountSheet
-  send.onclick=()=>{initialQuestion=draft.value.trim()||initialQuestion;accountSheet()}
-  draft.oninput=()=>{size();initialQuestion=draft.value;$('.draftTurn')?.remove()}
- }else{
+  $('#scope').textContent='Temporary chat · Sign in for saved chats and memory.'
+ }
+ {
   initialQuestion=poolQuestion=''
-  if(!identity.ai)aiStatus('OpenAI is not configured.')
+  if(identity&&!identity.ai)aiStatus('OpenAI is not configured.')
   if(!share){
    access.innerHTML='<label class="chatAgreement"><input type="checkbox" id="chatConsent"><span>Share messages, up to five recent exchanges and enabled memory with Pilot and OpenAI for this tab. Never send secrets.</span></label>'
    $('#chatConsent').onchange=e=>{share=e.target.checked}
+   if(ask){const allow=document.createElement('button');allow.textContent='Allow and send';allow.className='primary';allow.onclick=()=>{share=true;$('#chatConsent').checked=true;sendCloud()};access.append(allow)}
   }
   send.onclick=()=>{if(!share){aiStatus('Review sharing before you send.');$('#chatConsent')?.focus();return}sendCloud()}
   draft.oninput=size
  }
  draft.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send.click()}}
  $('#aiStop').onclick=()=>streaming?.abort()
- requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;if(identity&&!mq.matches)draft.focus()})
+ requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;if(!mq.matches)draft.focus();if(ask&&share&&!ask.startsWith('What stands out in this pool?')&&draft.isConnected)sendCloud()})
 }
 function bubble(role,txt){
  const log=$('#aiLog'),row=document.createElement('div')
@@ -196,7 +193,7 @@ function renderAnswer(p,text){
 }
 async function sendCloud(){
  const d=$('#aiDraft'),text=d.value.trim(),log=$('#aiLog'),seq=chatSequence
- if(streaming||!text||!identity||!share)return
+ if(streaming||!text||!share)return
  if(new TextEncoder().encode(text).length>6000)return aiStatus('Please shorten the message.')
  if(/(?:sk-[\w-]{12,}|-----BEGIN .*PRIVATE KEY-----|(?:seed phrase|recovery phrase|password)\s*[:=])/i.test(text))return aiStatus('Remove any secrets before sending.')
  const abort=streaming=new AbortController(),timer=setTimeout(()=>abort.abort(),60000)
