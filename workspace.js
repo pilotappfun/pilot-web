@@ -49,6 +49,7 @@ function findWorkspace(){
 }
 const releases=[
  ['windows-1','Windows','Pilot for Windows','Explore Solana pools, check your microphone and test speech output on this device. Model access and transcription require a configured Pilot service.','Download','View the app','screen'],
+ ['takeover-1','Preview','AI takeover for the trenches','For SkyDive-style AI takeover, you’ll need to install Pilot for Windows or the Chrome extension once they’re live. The plan is to let you ask Pilot to compare pools, check a mint or investigate a volume spike, with you approving each action.','Extension','Watch the concept','extension'],
  ['search-1','Web','Pick up a previous lookup','Search your notes, saved tokens and recent research with Alt K. Reopen a lookup and edit the symbols before requesting fresh data.','finder','Search workspace','search'],
  ['compare-1','Web','Compare two tokens side by side','Compare price, liquidity and 24-hour activity across the most liquid matching pools. Save a snapshot to your notes for later.','compare','Compare tokens','compare'],
  ['access-1','Web','Review your connections','See which features run on this device, review data sharing and disconnect public research from one place.','Connections','Manage access','Connections']
@@ -61,6 +62,7 @@ function bell(){
 function featureArt(id){
  const images={
  'windows-1':'<img alt="Pilot for Windows conversation screen" src="./'+(db.light?'Light':'Conversation')+'.png">',
+ 'takeover-1':'<img class="takeoverShot" src="./chart-preview.png" alt=""><span class="takeoverLabel">Concept · Simulated data</span>',
  'search-1':'<div class="keys"><span>'+icon('search')+'</span><kbd>Alt</kbd><kbd>K</kbd></div>',
  'compare-1':'<div class="pairArt"><b>'+coin(starters[0])+'SOL</b>'+icon('compare')+'<b>'+coin(starters[2])+'JUP</b></div>',
  'access-1':'<div class="accessArt"><span>'+icon('mic')+'</span><i></i><b>'+logo+'</b><i></i><span>'+icon('globe')+'</span></div>'
@@ -75,7 +77,7 @@ function openUpdates(){
  const d=document.createElement('dialog')
  d.id='news';d.setAttribute('aria-labelledby','newsTitle')
  d.innerHTML=`<div class="newsBar row"><h2 id="newsTitle">Updates</h2>
- <select aria-label="Filter updates" class="end"><option value="All">All</option><option>Web</option><option>Windows</option></select>
+ <select aria-label="Filter updates" class="end"><option value="All">All</option><option>Web</option><option>Windows</option><option>Preview</option></select>
  <button value="close" class="icon" aria-label="Close updates">${icon('close')}</button></div>
  <div id="story" aria-live="polite" aria-atomic="true"></div>
  <div class="row newsFoot"><button value="prev" class="icon" aria-label="Previous update">${icon('arrow')}</button>
