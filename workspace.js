@@ -193,24 +193,30 @@ function extensionPage(){
  const page=main.querySelector('.page')
  page.classList.add('extensionPage')
  page.innerHTML=`<div class="extIntro">
- <span class="extStatus">${icon('extension')} Coming soon</span>
- <h1>Pilot Extension</h1>
- <p>From a token address to a research tab, without the copy and paste.</p></div>
+ <div><h1>Pilot Extension</h1><p>Ask about a chart without leaving your tab.</p></div>
+ <div class="chromeOffer"><button type="button" class="primary get" disabled aria-describedby="chromeState"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="4.2"/><path d="M2.2 7A11 11 0 0 1 21.5 6.5H12A5.5 5.5 0 0 0 6.6 11.1Z M22.1 7.8A11 11 0 0 1 13 23L17 14.4A5.5 5.5 0 0 0 15.5 7.8Z M11.4 23A11 11 0 0 1 1.6 8.4L7.3 15A5.5 5.5 0 0 0 14.5 16.9Z"/></svg> Add to Chrome</button><small id="chromeState">Coming soon</small></div></div>
  <figure class="extFilm">
- <video muted playsinline preload="metadata" poster="./extension-concept.png" aria-label="Extension concept. Select a public mint address and review it before opening Pilot." aria-describedby="extCaption"><source src="./extension-concept.webm" type="video/webm"></video>
- <figcaption id="extCaption"><span>Concept preview <span aria-hidden="true">·</span> 6 seconds</span>
- <button class="outline" type="button" id="extPlay">Play preview</button></figcaption>
+ <video muted playsinline preload="metadata" poster="./chart-preview.png" aria-label="Concept on a simulated Axiom chart. Asked what stands out on a candle, Pilot highlights quadrupled volume and explains the chart cannot identify buyers." aria-describedby="extCaption"><source src="./chart-preview.webm" type="video/webm"></video>
+ <figcaption id="extCaption"><span>Concept preview · Simulated data</span>
+ <div class="filmTools"><button class="outline" type="button" id="extPlay">Play preview</button><button type="button" class="outline" id="extFull" aria-label="Full screen" hidden>${icon('expand')}</button></div></figcaption>
  </figure>
- <div class="extInfo"><h2>Just the address you choose.</h2><div><p>In this concept, you highlight a Solana mint, open Pilot and review the address before sharing it. The rest of the page stays private.</p>
- <small>The extension isn’t available to install. You can look up a mint in Pilot today.</small>
+ <div class="extInfo"><h2>Keep the chart in view.</h2><div><p>In this concept, you choose a chart to share. Pilot opens at the top of the tab, highlights the candle and explains what changed.</p>
+ <small>The extension isn’t available yet. You can research Solana tokens on the web today.</small>
  <div>${btn('Research','Research','Open Research','outline')}</div></div></div>`
  const video=page.querySelector('video'),toggle=$('#extPlay')
+ const full=page.querySelector('#extFull')
+ if(document.fullscreenEnabled&&video.requestFullscreen||video.webkitEnterFullscreen){
+  full.hidden=false
+  full.onclick=async()=>{try{if(document.fullscreenEnabled&&video.requestFullscreen)await video.requestFullscreen();else video.webkitEnterFullscreen();video.controls=true;if(video.paused)play()}catch{video.controls=true}}
+  video.onfullscreenchange=()=>{video.controls=!!document.fullscreenElement}
+  video.onwebkitendfullscreen=()=>{video.controls=false}
+ }
  const button=()=>{toggle.textContent=video.ended?'Replay preview':video.paused?'Play preview':'Pause preview'}
  const play=()=>video.play().catch(button)
  video.onplaying=video.onpause=video.onended=button
  toggle.onclick=()=>video.paused?play():video.pause()
  const stop=()=>video.pause()
- video.querySelector('source').onerror=()=>{toggle.hidden=true;$('#extCaption span').textContent='Concept still'}
+ video.querySelector('source').onerror=()=>{full.hidden=toggle.hidden=true;$('#extCaption span').textContent='Concept still'}
  const hide=()=>{if(document.hidden)stop()}
  document.addEventListener('visibilitychange',hide)
  reduced.addEventListener('change',stop)
