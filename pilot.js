@@ -98,7 +98,7 @@ main.innerHTML=`<div class="home"><a href="#download" class="flightNotice" data-
 <form class="composer"><textarea aria-label="Message Pilot" placeholder="Ask Pilot anything…" maxlength="24000" rows="1">${esc(chatDraft)}</textarea>
 <div class="tools">${btn('plus','plus','','plus','Add to workspace')}${btn('mode','chip','Pilot'+icon('down'),'mode')}${btn('submit','up','','end send','Send message')}</div></form>
 
-<div class="chips">${btn('Research','Research','Explore tokens','')}${btn('compare','compare','Compare tokens','')}${btn('note','note','New note','')}</div></div>
+<div class="chips"><span class="skyLine"><strong>SkyDive</strong> for the trenches</span>${btn('Research','Research','Explore tokens','')}${btn('compare','compare','Compare tokens','')}${btn('note','note','New note','')}</div></div>
 </div>`
 sizeWord();wave()
 let t=$('.home textarea');t.form.onsubmit=e=>{e.preventDefault();act('submit')};t.oninput=()=>{chatDraft=t.value;t.style.height='auto';t.style.height=t.scrollHeight+'px'}

@@ -37,3 +37,8 @@
 .uCounts b{margin-left:4px}
 .uLimits{margin-top:23px}
 @media(max-width:600px){.uMeter{padding:18px 16px;min-height:0}.uGrid{grid-template-columns:1fr;gap:16px}.uReset,.uTop>span{font-size:12px}.uReset{gap:4px 10px}.uCounts{gap:10px}.uBenefit,.uLocal{padding:24px 0}.usagePage h2{font-size:17px}.uBars{min-height:88px}.uNumber{font-size:43px}}
+
+.hero .chips:has(.skyLine){margin-top:15px;row-gap:12px}
+.skyLine{flex:0 0 100%;text-align:center;font-size:13px;line-height:1.4;letter-spacing:.005em;color:var(--mut)}
+.skyLine strong{font-weight:600;color:var(--ink);letter-spacing:-.018em}
+@media(max-width:540px){.hero .chips:has(.skyLine){margin-top:12px;row-gap:9px}.skyLine{font-size:12.5px}}
