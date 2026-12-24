@@ -29,6 +29,8 @@ let accountExpiry,authBusy=false
 const returnStatus=hosted?new URLSearchParams(location.search).get('pilot_auth'):null
 if(returnStatus&&returnStatus!=='invalid')clearLoginMarker()
 async function webAPI(path,data={},consent){
+ if(cloudSite&&path==='account/profile'&&consent==='account-profile')return cloud('profile',data)
+ if(cloudSite&&path==='account')return cloud('account')
  if(!hosted)throw Error('offline')
  if(Date.now()<cooldown&&path!=='logout'&&path!=='auth/cancel')throw Error('rate_limited')
  const headers={'Content-Type':'application/json','X-Pilot-Web':'1'}
@@ -54,7 +56,7 @@ function setAccount(a){
  if(a!==identity)document.querySelector('.editProfile')?.close()
  identity=a
  if(hosted)try{if(a)sessionStorage.setItem('pilotCheckSession','1');else sessionStorage.removeItem('pilotCheckSession')}catch{}
- if(a)accountExpiry=setTimeout(()=>{sessions?.postMessage('expired');setAccount(null);$('#accountPanel')?.close();toast('Pilot session expired')},Math.max(0,Math.min(a.expiresAt-Date.now(),3600000)))
+ if(a)accountExpiry=setTimeout(()=>{if(cloudSite){endSession();toast('Please sign in again');return}sessions?.postMessage('expired');setAccount(null);$('#accountPanel')?.close();toast('Pilot session expired')},Math.max(0,Math.min(a.expiresAt-Date.now(),3600000)))
  nav()
  if(view==='Connections'||view==='Library'||view==='Pilot AI')content()
 }
@@ -76,6 +78,7 @@ const apiMessage=e=>({
  invalid_request:'Check your notes, mint addresses and labels.',rate_limited:'Too many requests. Please wait and retry.'
 }[e.message]||'Pilot service unavailable. Check the site configuration or try again.')
 function openAccount(returned=null){
+ if(cloudSite)return accountSheet()
  if(!hosted){
   popup('Sign in or sign up','<p>Sign-in and registration are unavailable until the service is connected. You can keep using Pilot as a guest.</p>'+btn('close','','Continue as guest','primary')+btn('profile','user','Edit guest profile','outline'))
   return
@@ -308,5 +311,6 @@ function openAccount(returned=null){
 window.addEventListener('pageshow',event=>{
  if(event.persisted&&hosted){setAccount(null);$('#accountPanel')?.close()}
 })
+
 
 

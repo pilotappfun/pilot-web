@@ -44,7 +44,7 @@ function nav(){
 body.classList.toggle('light',db.light)
 rail.innerHTML='<div class="brand">'+logo+'Pilot'+btn('rail','close','','mobile icon end','Close navigation')+'</div>'+
 ['New chat','Research','Library','Activity'].map((x,i)=>btn(x,i?x:'new',x+(i?'':'<kbd>Alt J</kbd>'),'nav '+(view===x?'active':''))).join('')+
-sidebarTools()+
+(cloudSite&&identity?btn('historyCloud','folder','Saved chats','nav'):'')+sidebarTools()+
 btn('Download','download','Get Pilot for Windows','nav '+(view==='Download'?'active':''))+
 btn('Extension','extension','Pilot Extension<small>Coming soon</small>','nav extLink '+(view==='Extension'?'active':''))+
 btn('Connections','Connections','Connections','nav '+(view==='Connections'?'active':''))+
@@ -98,7 +98,7 @@ main.innerHTML=`<div class="home"><div class="hero"><div class="art"><canvas ari
 <div class="tools">${btn('plus','plus','','plus','Add to workspace')}${btn('mode','chip','Pilot'+icon('down'),'mode')}${btn('submit','up','','end send','Send message')}</div></form>
 <a href="#download" class="appBanner" data-a="Download">${windowsLogo}<span>AI control and voice require setup</span><strong>Get Pilot for Windows ${icon("arrow")}</strong></a>
 <div class="chips">${btn('Research','Research','Explore tokens','')}${btn('compare','compare','Compare tokens','')}${btn('note','note','New note','')}</div></div>
-<footer>Public data by request · ${hosted?"AI requires approval. No browser control.":"AI is offline · Computer control requires Windows."}</footer></div>`
+<footer>Public data by request · ${cloudSite?"Private chats · No wallet access":hosted?"AI requires approval. No browser control.":"AI is offline · Computer control requires Windows."}</footer></div>`
 sizeWord();wave()
 let t=$('.home textarea');t.form.onsubmit=e=>{e.preventDefault();act('submit')};t.oninput=()=>{chatDraft=t.value;t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();act('submit')}}
@@ -132,7 +132,7 @@ if(view==='Connections')el.innerHTML=connectionPage()
 if(view==='Library'||view==='Activity'){
 let lib=view==='Library'
 el.innerHTML='<p>'+(lib?'Your watchlist and research notes, saved in this browser.':'The latest 250 workspace events in your time zone.')+'</p><div class="row"><input id="find" type="search" aria-label="Search '+view+'" placeholder="Search '+view.toLowerCase()+'">'+(lib?btn(tab==='Watchlist'?'add':'note','plus',tab==='Watchlist'?'Token':'Note','primary'):btn('clear','trash','Clear','outline'))+'</div><div class="row tabs">'+(lib?['Watchlist','Notes']:['All','Research','Library','Access']).map(x=>btn('tab:'+x,'',x+(lib?'  '+(x==='Notes'?db.notes:db.watch).length:''),tab===x?'active':'')).join('')+'</div><div id="list"></div>'
-if(lib)el.querySelector('p').insertAdjacentHTML('afterend',btn('account:profile','Connections','Shared library','outline accountLink'));$('#find').value=filter;$('#find').oninput=e=>{filter=e.target.value;list()};list()
+if(lib&&!cloudSite)el.querySelector('p').insertAdjacentHTML('afterend',btn('account:profile','Connections','Shared library','outline accountLink'));$('#find').value=filter;$('#find').oninput=e=>{filter=e.target.value;list()};list()
 }
 if(view==='Research'){
 el.innerHTML=`<p>Look up Solana pools by symbol or mint. Check the mint before relying on a match.</p>
@@ -220,13 +220,14 @@ if(db.paused)$('.extFilm video')?.pause();save();nav();wave();updateShot();if(mo
 if(modal.open)modal.close()
 if(mq.matches&&body.classList.contains('open'))sidebar(false)
 switch(a){
+case 'historyCloud':openHistory();break
 case 'assistant':if(chatDraft.trim()){initialQuestion=chatDraft.trim();chatDraft=''}go('Pilot AI');break
 case 'updates':openUpdates();break
 case 'finder':findWorkspace();break
 case 'resume':restoreQuery(db.events[i].q);break
 case 'saved':restoreQuery([db.watch[i].q]);break
 case 'settings':settings();break
-case 'profile':identity?openAccount():showProfile();break
+case 'profile':identity?showProfile(true):showProfile();break
 case 'editLocal':showProfile();break
 case 'account':case 'access':accountAction(id);break
 case 'replay':go('New chat');startEntry();break
@@ -240,7 +241,7 @@ case 'submit':{
  const input=$('.home textarea')
  if(!input?.value.trim()){input?.focus();break}
  initialQuestion=input.value.trim();chatDraft='';go('Pilot AI');break}
-case 'mode':popup('Choose a tool',btn('type:Token lookup','search','Token lookup','nav')+btn('compare','compare','Compare two tokens','nav')+btn('assistant','chip','Pilot AI & voice','nav')+(hosted?'':'<small>Service not connected.</small>'));break
+case 'mode':popup('Choose a tool',btn('type:Token lookup','search','Token lookup','nav')+btn('compare','compare','Compare two tokens','nav')+btn('assistant','chip','Pilot chat','nav')+(cloudSite||hosted?'':'<small>Service not connected.</small>'));break
 case 'type':case 'compare':cancel();mode=id||'Compare';second='';go('Research');$(draft&&mode==='Compare'?'#q2':'#q').focus();break
 case 'plus':popup('Add to workspace',btn('note','note','New note','nav')+btn('add','save','Watch a token','nav'));break
 case 'tab':tab=id;content();$('.tabs .active').focus();break
@@ -284,5 +285,6 @@ return '<div class="comparison"><h3>Most liquid matches</h3><table><thead><tr><t
 [['Price',p=>usd(p.priceUsd)],['24h change',p=>p.priceChange?.h24==null?'—':p.priceChange.h24+'%'],['Liquidity',p=>usd(p.liquidity?.usd)],['24h volume',p=>usd(p.volume?.h24)],['24h buys',p=>p.txns?.h24?.buys??'—'],['24h sells',p=>p.txns?.h24?.sells??'—']].map(([label,value])=>'<tr><th>'+label+'</th>'+best.map(p=>'<td>'+esc(value(p))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function displayQuery(q){return starters.find(w=>w.q===q)?.name||q}
+
 
 

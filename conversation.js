@@ -39,7 +39,7 @@ function resetAssistant(){
  if(input)input.value=''
  $('#aiRoom')?.replaceChildren()
 }
-function leaveConversation(){resetAssistant()}
+function leaveConversation(){discardThread();resetAssistant()}
 window.addEventListener('pagehide',()=>{if(view==='Pilot AI')resetAssistant()})
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&(recording||reviewClip)){
@@ -51,6 +51,7 @@ function aiStatus(text){
  if(status)status.textContent=text
 }
 function conversationPage(){
+ if(cloudSite)return drawCloud()
  const el=$('#content')
  if(!el)return
  if($('#aiRoom')&&(assistantClient?.enabled||assistantClient?.pending))return
@@ -243,5 +244,6 @@ async function startRecording(){
   if(recording===r){discardAudio();syncAssistant();aiStatus('Recording unavailable. Check microphone permission and browser support.')}
  }
 }
+
 
 

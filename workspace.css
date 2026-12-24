@@ -219,3 +219,41 @@ main:has(.home){scrollbar-gutter:stable both-edges}
 #aiRoom .composer #aiDraft{height:68px}
 #aiRoom #aiStatus{min-height:1.5em;font-size:13px}
 #aiActions{gap:10px}
+
+main:has(#liveThread) .page{margin:0 auto;padding:0;width:min(94%,800px);height:100%;animation:none}
+main:has(#liveThread) #content,main:has(#liveThread) #aiRoom{height:100%;min-height:0;display:block}
+#liveThread{height:100%;display:flex;flex-direction:column;padding:4px 0 12px;min-width:0}
+.threadBar,.threadLabel,.turnTools,#accessRow{display:flex;align-items:center;gap:8px}
+.threadBar{border-bottom:1px solid var(--line);padding-bottom:10px}
+.threadLabel{font-weight:600;margin-right:auto;letter-spacing:-.4px}
+#aiRoom #liveThread .pilotMark{width:25px;height:25px;vertical-align:middle}
+#aiRoom #liveThread #aiLog{padding:16px 4px;flex:1 1 0;min-height:95px;margin:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;max-height:none}
+#liveThread .threadBar button,#liveThread .turnTools button,#liveThread .mode{color:var(--mut);font-size:13px;padding:6px 9px;min-height:32px}
+#liveThread button:hover,#liveThread button[aria-pressed=true]{color:var(--ink);background:var(--tint)}
+#aiRoom #liveThread #aiLog .fromUser{padding:11px 17px;border-radius:20px 20px 5px 20px;max-width:min(88%,570px)}
+#aiRoom #liveThread #aiLog p{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+#liveThread code{background:var(--tint);padding:2px 4px;border-radius:4px}
+#aiRoom #liveThread .composer{position:static;box-shadow:0 3px 15px #0001;padding:12px;border-radius:24px}
+#aiRoom #liveThread #aiDraft{min-height:42px;height:42px;max-height:164px;line-height:1.5}
+#liveThread .turnTools{margin-top:4px;font-size:12px;color:var(--mut);gap:6px}
+#aiRoom #liveThread .turnTools button{font-size:12px;padding:1px 4px;min-height:23px}
+#liveThread .fromUser .turnTools{justify-content:flex-end}
+#liveThread .fromPilot .pilotMark{margin-right:4px}
+#liveThread .generating .turnTools,#liveThread #aiStatus:empty,#accessRow:empty{display:none}
+#liveThread .generating p:after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-left:5px}
+@media(prefers-reduced-motion:no-preference){#liveThread .generating p:after{animation:pilotPulse .75s ease-in-out alternate infinite}@keyframes pilotPulse{to{opacity:.3}}}
+.chatDock{flex:none;padding:6px 0 0}
+#accessRow{flex-wrap:wrap;padding:0 0 12px}
+.chatAgreement{display:flex;align-items:flex-start;gap:10px;color:var(--mut);font-size:13px;line-height:1.5;cursor:pointer}
+.chatAgreement input{width:17px;height:17px;margin:1px 0;flex:none;accent-color:var(--ink)}
+#scope{display:block;text-align:center;font-size:12px;padding-top:9px;color:var(--mut)}
+#aiRoom #aiLog .chatEmpty{text-align:center;padding:8vh 4px 10px}
+#liveThread .chatEmpty h2{font-size:clamp(24px,4vw,32px);letter-spacing:-1px;margin:12px 0 6px}
+#liveThread .chatEmpty p{color:var(--mut)}
+#liveThread .chatEmpty button{margin:10px auto 0;display:block;text-align:left;padding:11px 14px}
+#githubStart svg{width:20px;height:20px}
+.memoText{width:100%;padding:12px;border:1px solid var(--edge);border-radius:14px;background:var(--box);color:var(--ink);resize:vertical;font:inherit}
+.historyRow .grow{min-width:0;display:block;text-align:left}
+#historyRows{max-height:54dvh;overflow:auto}
+@media(max-width:540px){#liveThread .threadBar{gap:0}#aiRoom #liveThread .mode{font-size:12px;padding:5px}#liveThread .tools{gap:2px}#liveThread .chatDock{padding-top:2px}#liveThread .chatAgreement{font-size:12px}#aiRoom #liveThread .threadLabel{font-size:14px}}
+

@@ -3,13 +3,13 @@ let identity=null
 function accountName(){return identity?(activeProfile().displayName||'@'+identity.login):'Sign in or sign up'}
 const github='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.1.8 2.2v3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8"/></svg>'
 const axiom='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 20 12 2l11 18h-5l-6-10-6 10zm7 0 4-7 4 7z"/></svg>'
-const profileInfo=()=>identity?(identity.consentRequired?'GitHub verified · Enrollment pending for @':'Shared account · @')+esc(identity.login):hosted?'Check your Pilot session or sign in.':'Sign-in is unavailable until the service is connected.'
+const profileInfo=()=>identity?(identity.consentRequired?'GitHub verified · Enrollment pending for @':'Shared account · @')+esc(identity.login):cloudSite?'Sign in with GitHub for chats and memory.':hosted?'Check your Pilot session or sign in.':'Sign-in is unavailable until the service is connected.'
 function connectionPage(){
  const link=(a,t)=>btn('access:'+a,'',t,'outline')
  return `<p>Choose what Pilot can use and review what leaves this device.</p>
  <div class="groupTitle">Account and AI</div><div class="group">
  ${service(github,'GitHub',profileInfo(),link('profile','Account'))}
- ${service(icon('chip'),'Pilot AI',hosted?'Chat and transcription require separate sharing approval.':'Chat and transcription unavailable until the service is connected.',link('model',hosted?'Review':'Details'))}</div>
+ ${service(icon('chip'),'Pilot AI',cloudSite?'Text chat requires sign-in. Voice is unavailable.':hosted?'Chat and transcription require separate sharing approval.':'Chat and transcription unavailable until the service is connected.',link('model',hosted?'Review':'Details'))}</div>
  <div class="groupTitle">Research</div><div class="group">
  ${service(dex,'DEX Screener',allowed?'Read-only · Enabled for this tab':'Solana pools · Asks before connecting',btn(allowed?'disable':'allow','',allowed?'Disconnect':'Enable','outline'),'<p>Only requested token symbols or public mints go to api.dexscreener.com. The provider sees your IP address. No background polling, wallet access, signing or trading.</p>')}
  ${service(axiom,'Axiom','Opens axiom.trade after review. No account access.',link('axiom','Review'))}
@@ -83,4 +83,5 @@ function checkInput(){
   }catch{stop('Input unavailable or permission declined. Microphone off.')}
  }
 }
+
 
