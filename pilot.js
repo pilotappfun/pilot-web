@@ -41,7 +41,7 @@ function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout
 function save(){try{localStorage.pilotWeb1=JSON.stringify(db);persistent=true}catch{persistent=false;toast('Browser storage unavailable · changes stay in this tab')}}
 function log(type,msg,q){db.events.unshift({type,msg,q,t:Date.now()});db.events.length=Math.min(db.events.length,250);save()}
 function nav(){
-body.classList.toggle('light',db.light)
+body.classList.toggle('light',db.light);body.classList.toggle('pauseFlight',!!db.paused)
 rail.innerHTML='<div class="brand"><button type="button" class="brandHome" data-a="New chat" aria-label="Pilot · New chat">'+logo+'Pilot</button>'+btn('rail','close','','mobile icon end','Close navigation')+'</div>'+
 ['New chat','Research','Library','Activity'].map((x,i)=>btn(x,i?x:'new',x+(i?'':'<kbd>Alt J</kbd>'),'nav '+(view===x?'active':''))).join('')+
 (cloudSite&&identity?btn('historyCloud','folder','Saved chats','nav'):'')+sidebarTools()+
@@ -92,11 +92,11 @@ let rotation=setInterval(roll,cycleMs)
 window.onresize=()=>{wave();sizeWord()}
 let chatDraft=''
 function home(){
-main.innerHTML=`<div class="home"><div class="hero"><div class="art"><canvas aria-hidden="true"></canvas>${logo}</div>
+main.innerHTML=`<div class="home"><a href="#download" class="flightNotice" data-a="Download"><span class="flightIcon" aria-hidden="true">${logo}</span><span>To let Pilot work in your apps, you’ll need <b>Pilot for Windows</b>.</span><strong>Coming soon ${icon('arrow')}</strong></a><div class="hero"><div class="art"><canvas aria-hidden="true"></canvas>${logo}</div>
 <h1 aria-label="What are we researching?">What are we <span aria-hidden="true" id="word"><span>researching?</span></span></h1>
 <form class="composer"><textarea aria-label="Message Pilot" placeholder="Ask Pilot anything…" maxlength="24000" rows="1">${esc(chatDraft)}</textarea>
 <div class="tools">${btn('plus','plus','','plus','Add to workspace')}${btn('mode','chip','Pilot'+icon('down'),'mode')}${btn('submit','up','','end send','Send message')}</div></form>
-<a href="#download" class="appBanner" data-a="Download">${windowsLogo}<span>AI control and voice require setup</span><strong>Get Pilot for Windows ${icon("arrow")}</strong></a>
+
 <div class="chips">${btn('Research','Research','Explore tokens','')}${btn('compare','compare','Compare tokens','')}${btn('note','note','New note','')}</div></div>
 <footer>Public data by request · ${cloudSite?"Private chats · No wallet access":hosted?"AI requires approval. No browser control.":"AI is offline · Computer control requires Windows."}</footer></div>`
 sizeWord();wave()
@@ -285,6 +285,7 @@ return '<div class="comparison"><h3>Most liquid matches</h3><table><thead><tr><t
 [['Price',p=>usd(p.priceUsd)],['24h change',p=>p.priceChange?.h24==null?'—':p.priceChange.h24+'%'],['Liquidity',p=>usd(p.liquidity?.usd)],['24h volume',p=>usd(p.volume?.h24)],['24h buys',p=>p.txns?.h24?.buys??'—'],['24h sells',p=>p.txns?.h24?.sells??'—']].map(([label,value])=>'<tr><th>'+label+'</th>'+best.map(p=>'<td>'+esc(value(p))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function displayQuery(q){return starters.find(w=>w.q===q)?.name||q}
+
 
 
 

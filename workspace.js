@@ -168,13 +168,17 @@ function renderDownload(){
  const win=$('#content')
  main.querySelector('h1').textContent='Pilot for Windows'
  win.innerHTML=`<div class="appLead"><div><p>Research Solana from your desktop. Compare pools, keep your library on your PC and review each request for window access.</p>
- <p class="notice">Windows beta download pending release review.</p>
+ <button type="button" class="primary get" disabled aria-describedby="buildState">${windowsLogo} Download for Windows</button>
+ <small id="buildState">Windows beta · Coming soon</small><small class="buildInfo">We’re finishing sign-in and AI for Windows.</small></div>
+ <button type="button" class="preview" aria-label="Enlarge Pilot desktop screenshot"><img class="desktopShot" alt="Pilot for Windows conversation preview"><span>${icon('expand')}</span></button></div>
+ <details class="install"><summary>Setup and package details</summary>
+ <p>Pilot is a Windows desktop app built with .NET Framework and WPF. The preview shows an earlier build. The release package and installation instructions will appear here when the download is ready.</p></details>
  <div class="groupTitle">Included in the Windows build</div>
  ${service(icon('Research'),'Solana research','Look up pools, open hourly charts and inspect public wallet history. No wallet signing or trading.','')}
- ${service(icon('mic'),'Voice','Check microphone levels and test Windows speech on your PC. With a connected model, record up to 20 seconds, approve transcription and edit the draft before sending.','')}
- ${service(icon('chip'),'Custom AI','Pilot’s research assistant requires a configured hosted service, an approved GitHub account and explicit model sharing. The service starts with AI and transcription off.','')}
+ ${service(icon('mic'),'Voice','Check your microphone and test Windows speech. Voice transcription requires a connected service and your approval.','')}
+ ${service(icon('chip'),'Custom AI','Ask about Solana pools, liquidity and token launches. Chat is live on the web. Windows integration is in progress.','')}
  ${service(icon('screen'),'Window permissions','Choose a window and enable snapshots or navigation separately. Model-guided actions require a connected service and individual approval. Take over revokes access.','')}
- <p>Each device keeps its own library. With both clients connected to the same hosted Pilot service, you can review and share notes and pinned mints manually.</p>`
+ <p>Your desktop library stays on your PC. Cross-device library sync is not available yet.</p>`
  updateShot()
  win.querySelector('.preview').onclick=()=>{
    popup('Pilot for Windows','<img class="fullShot" src="'+$('.desktopShot').src+'" alt="Earlier Windows app conversation screen">')
@@ -213,4 +217,5 @@ function extensionPage(){
  video.release=()=>{stop();document.removeEventListener('visibilitychange',hide);reduced.removeEventListener('change',stop)}
  if(!reduced.matches&&!db.paused&&!document.hidden)play()
 }
+
 

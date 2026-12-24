@@ -259,3 +259,35 @@ main:has(#liveThread) #content,main:has(#liveThread) #aiRoom{height:100%;min-hei
 
 .brand .brandHome{display:inline-flex;align-items:center;gap:10px;height:44px;min-width:44px;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-radius:8px;cursor:pointer}.brand .brandHome:hover{color:var(--accent);background:transparent;opacity:.84}.brand .brandHome:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
+
+.appLead .get:disabled,.appLead .get:disabled:hover{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#3b3d41;color:#c3c6cc;border:1px solid #494b50;opacity:1;cursor:not-allowed;transform:none;box-shadow:none;max-width:100%;min-height:49px}
+.light .appLead .get:disabled,.light .appLead .get:disabled:hover{background:#e5e6e8;color:#5e6167;border-color:#d8dadd}
+.appLead .get svg{width:18px;height:18px;flex:none}
+.appLead>div{min-width:0}
+.appLead small{display:block;line-height:1.55}
+.appLead .buildInfo{margin-top:4px}
+.appLead .preview{position:relative;display:block;overflow:hidden;border:1px solid var(--edge);border-radius:18px;padding:0;cursor:zoom-in}
+.appLead .preview span{position:absolute;right:12px;bottom:12px;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:var(--bg)}
+.install summary{cursor:pointer}
+@media(min-width:760px) and (max-width:1020px){.appLead{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}}
+@media(max-width:759px){.appLead{gap:22px}.appLead .preview{max-width:100%}}
+
+.home:has(.flightNotice){padding-top:84px}
+.flightNotice{position:absolute;z-index:1;top:8px;display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 18px 11px 12px;max-width:calc(100% - 28px);border-radius:15px;border:1px solid var(--line);background:linear-gradient(105deg,var(--panel),var(--hover));color:var(--mut);font-size:14px;line-height:1.45;text-decoration:none;transition:border-color .2s}
+.flightNotice:hover{border-color:var(--edge);text-decoration:none}
+.flightNotice b,.flightNotice strong{font-weight:550;color:var(--ink)}
+.flightNotice strong{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;border-left:1px solid var(--edge);padding-left:14px}
+.flightNotice strong svg{width:15px;height:15px}
+.flightIcon{width:38px;height:24px;position:relative;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.flightIcon .pilotMark{width:25px;height:25px;transform:rotate(24deg)}
+.flightIcon:before{content:'';position:absolute;left:-2px;top:16px;width:14px;height:1px;background:linear-gradient(to right,transparent,currentColor);opacity:.6;transform:rotate(-18deg);transform-origin:right}
+@media(prefers-reduced-motion:no-preference){
+body:not(.pauseFlight) .flightIcon{animation:flightDrift 5.5s ease-in-out infinite}
+body:not(.pauseFlight) .flightIcon:before{animation:flightTrail 5.5s ease-in-out infinite}
+@keyframes flightDrift{0%,65%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(5px,-3px)}}
+@keyframes flightTrail{0%,65%,100%{transform:rotate(-18deg) scaleX(.7);opacity:.3}40%{transform:rotate(-18deg) scaleX(1.35);opacity:.9}}
+}
+@media(max-width:960px){.flightNotice{font-size:13px;padding:9px 12px;gap:8px}.home:has(.flightNotice){padding-top:96px}}
+@media(max-width:610px){.flightNotice{display:grid;grid-template-columns:32px 1fr;gap:3px 12px;width:min(92%,420px);top:3px}.flightNotice strong{grid-column:2;border:0;padding:0;font-size:12px}.flightIcon{grid-row:1/3;width:32px}.home:has(.flightNotice){padding-top:114px}}
+@media(max-width:350px){.home:has(.flightNotice){padding-top:136px}}
+
