@@ -88,7 +88,9 @@ function startEntry(afterReveal){
   shell.inert=rail.inert=true
   let frame,begin=null,ended=false,unlocked=false,layout
   const animations=[]
+  const failsafe=setTimeout(()=>finish(),3300)
   function animate(el,frames,delay,duration){
+    if(!el?.animate)return
     animations.push(el.animate(frames,{delay,duration,easing:'cubic-bezier(.22,.72,.21,1)',fill:'both'}))
   }
   function paint(){
@@ -110,9 +112,10 @@ function startEntry(afterReveal){
   function finish(focus=true){
     if(ended)return
     ended=true
+    clearTimeout(failsafe)
     cancelAnimationFrame(frame)
     for(const animation of animations)animation.cancel()
-    heading.style.clipPath=''
+    if(heading)heading.style.clipPath=''
     get('.caret')?.remove()
     stage.remove()
     if(!unlocked)unlock()
@@ -143,7 +146,7 @@ function startEntry(afterReveal){
     animate($('.art canvas'),[{opacity:0,scale:'.6 1'},{opacity:1,scale:'1 1'}],1030,950)
     animate(mark,[{opacity:0},{opacity:1}],1420,100)
     animate(canvas,[{opacity:1},{opacity:0}],1430,100)
-    for(const [i,s] of ['.composer','.appBanner','.chips'].entries()){
+    for(const [i,s] of ['.composer','.flightNotice','.chips'].entries()){
       animate($(s),[{opacity:0,translate:'0 12px'},{opacity:1,translate:'0'}],1480+i*125,510)
     }
     animate($('footer'),[{opacity:0},{opacity:1}],2250,240)
@@ -185,21 +188,21 @@ function startEntry(afterReveal){
       caret.style.opacity=ease((time-1020)/120)*(1-ease((time-2210)/200))
       if(time>=990&&!unlocked)unlock()
       if(time>=2510)finish()
-      else frame=requestAnimationFrame(tick)
+      else frame=requestAnimationFrame(now=>{try{tick(now)}catch{finish()}})
     }
     tick(begin)
   }
   get('.skip').onclick=()=>finish()
-  paint()
+  try{paint()}catch{finish();return}
   window.addEventListener('resize',resize)
   reduced.addEventListener('change',motion)
   document.addEventListener('keydown',key,true)
   document.addEventListener('focusin',interact,true)
   document.addEventListener('pointerdown',interact,true)
-  play()
+  try{play()}catch{finish()}
 }
 
-if(returnStatus){
+if(loginReturn()){}else if(returnStatus){
  history.replaceState(null,'',location.pathname)
  openAccount(['complete','invalid','denied','failed','not_allowed'].includes(returnStatus)?returnStatus:'invalid')
 }else if(view==='New chat')startEntry(showStartupUpdates)

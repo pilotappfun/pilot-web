@@ -48,6 +48,6 @@ function renderInfo(page){
  if(help)$('#helpFilter').oninput=e=>{
   const q=e.target.value.toLowerCase().trim();let count=0
   for(const row of el.querySelectorAll('details')){row.hidden=!row.textContent.toLowerCase().includes(q);if(!row.hidden)count++;row.open=!!q&&!row.hidden}
-  $('#helpCount').textContent=q?(count?count+' matching topics':'No matches. Try “chat”, “Windows” or “account”.'):''
+  $('#helpCount').textContent=q?(count?count+(count===1?' matching topic':' matching topics'):'No matches. Try “chat”, “Windows” or “account”.'):''
  }
 }
