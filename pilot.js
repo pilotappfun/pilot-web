@@ -42,7 +42,7 @@ function save(){try{localStorage.pilotWeb1=JSON.stringify(db);persistent=true}ca
 function log(type,msg,q){db.events.unshift({type,msg,q,t:Date.now()});db.events.length=Math.min(db.events.length,250);save()}
 function nav(){
 body.classList.toggle('light',db.light)
-rail.innerHTML='<div class="brand">'+logo+'Pilot'+btn('rail','close','','mobile icon end','Close navigation')+'</div>'+
+rail.innerHTML='<div class="brand"><button type="button" class="brandHome" data-a="New chat" aria-label="Pilot · New chat">'+logo+'Pilot</button>'+btn('rail','close','','mobile icon end','Close navigation')+'</div>'+
 ['New chat','Research','Library','Activity'].map((x,i)=>btn(x,i?x:'new',x+(i?'':'<kbd>Alt J</kbd>'),'nav '+(view===x?'active':''))).join('')+
 (cloudSite&&identity?btn('historyCloud','folder','Saved chats','nav'):'')+sidebarTools()+
 btn('Download','download','Get Pilot for Windows','nav '+(view==='Download'?'active':''))+
@@ -57,7 +57,7 @@ body.classList.toggle('open',mq.matches&&open)
 body.classList.toggle('closed',!mq.matches&&!open)
 $('#shell').inert=mq.matches&&open
 rail.inert=!open
-if(mq.matches&&(open||document.activeElement!==main))(open?$('.brand button'):$('header button')).focus()
+if(mq.matches&&(open||document.activeElement!==main))(open?$('.brand .mobile'):$('header button')).focus()
 }
 mq.onchange=()=>sidebar(!mq.matches)
 function wave(){

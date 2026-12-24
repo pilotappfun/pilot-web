@@ -257,3 +257,5 @@ main:has(#liveThread) #content,main:has(#liveThread) #aiRoom{height:100%;min-hei
 #historyRows{max-height:54dvh;overflow:auto}
 @media(max-width:540px){#liveThread .threadBar{gap:0}#aiRoom #liveThread .mode{font-size:12px;padding:5px}#liveThread .tools{gap:2px}#liveThread .chatDock{padding-top:2px}#liveThread .chatAgreement{font-size:12px}#aiRoom #liveThread .threadLabel{font-size:14px}}
 
+.brand .brandHome{display:inline-flex;align-items:center;gap:10px;height:44px;min-width:44px;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-radius:8px;cursor:pointer}.brand .brandHome:hover{color:var(--accent);background:transparent;opacity:.84}.brand .brandHome:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
