@@ -51,6 +51,30 @@ btn('Extension','extension','Pilot Extension<small>Coming soon</small>','nav ext
 btn('Connections','Connections','Connections','nav '+(view==='Connections'?'active':''))+
 '<div class="profile row"><button class="grow accountBtn" data-a="account:profile">'+profileBadge()+'</button>'+btn('settings','more','','icon','Preferences')+'</div>'
 $('header').innerHTML=btn('rail','panel','','icon','Toggle sidebar')+'<strong>'+view+'</strong>'+btn('Connections','','<span class="dot"></span>'+(allowed?'Public research':'Research off'),'local end','Research access')+bell()+btn('theme',db.light?'moon':'sun','','icon','Use '+(db.light?'dark':'light')+' mode')
+if(view==='New chat'){
+ const ca='97TFLEPfoBnFuUGPCUtjwiyLYJg6akMU4KMeiXmRPJNA'
+ const chip=document.createElement('button')
+ chip.type='button';chip.className='mintCopy';chip.title='Copy '+ca
+ chip.setAttribute('aria-label','Copy $PILOT contract address '+ca)
+ chip.innerHTML='<span>CA:</span><code>'+ca+'</code><code>'+ca.slice(0,9)+'…'+ca.slice(-8)+'</code><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 15H4a1 1 0 0 1-1-1V6a3 3 0 0 1 3-3h8a1 1 0 0 1 1 1v1"/></svg>'
+ chip.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(ca)
+   if(!chip.isConnected)return
+   toast('Contract address copied')
+   const svg=chip.querySelector('svg'),original=svg.innerHTML
+   if(!chip.classList.contains('copied')){
+    chip.classList.add('copied');svg.innerHTML='<path d="m4 12 5 5L20 6"/>'
+    setTimeout(()=>{chip.classList.remove('copied');svg.innerHTML=original},1600)
+   }
+  }catch{
+   if(!chip.isConnected)return
+   popup('Copy contract address','<input id="copyMintField" aria-label="Pilot contract address" readonly value="'+ca+'"><p>Select and copy the full address.</p>')
+   $('#copyMintField').select()
+  }
+ }
+ const slot=document.createElement('div');slot.className='mintSlot';slot.append(chip);$('header').append(slot)
+}
 rail.querySelector('.active')?.setAttribute('aria-current','page')
 }
 function sidebar(open){
