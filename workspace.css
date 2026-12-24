@@ -362,3 +362,9 @@ footer.siteFoot{position:static;display:flex;align-items:center;justify-content:
 .chartReply{padding:17px;min-height:0}
 .chartTopics button{font-size:13px;padding:9px 11px}
 }
+
+.brand .pilotSocial{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--mut);margin-left:auto;flex:none}
+.brand .pilotSocial svg:first-child{width:16px;height:16px;color:inherit}
+.brand .pilotSocial:hover,.brand .pilotSocial:focus-visible{color:var(--ink);background:var(--line)}
+.brand .pilotSocial:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.brand .pilotSocial+.mobile{margin-left:0}
