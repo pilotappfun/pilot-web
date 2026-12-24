@@ -17,7 +17,7 @@ function usagePage(){
  <button id="uRefresh" class="outline" ${cloudSite?'':'hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-15-3m-1 5a8 8 0 0 0 15 3"/></svg>Refresh</button></div>
  <section class="uMeter" aria-label="AI usage today"><div id="uRead" role="status">${cloudSite?'Checking today’s allowance…':'AI usage is available on pilotapp.fun.'}</div></section>
  <section class="uBenefit"><div class="uTop"><h2>${logo} $PILOT holder access</h2><span id="uStatus">Coming soon</span></div>
- <p>Hold <strong>3,000,000 or more $PILOT</strong> in one Solana wallet to unlock unlimited personal usage after launch. Pilot’s shared beta budget and provider limits still apply.</p>
+ <p>Hold <strong>3,000,000 or more $PILOT</strong> in one Solana wallet to unlock unlimited personal usage after launch. Provider limits still apply.</p>
  <div id="uWallet"></div>
  <div id="uTools"></div><div id="uHint" role="status"></div>
  <details><summary>How verification works</summary><p>Sign in with GitHub and choose a supported Solana wallet. Only approve the plain-text message from pilotapp.fun. It expires in three minutes and works once. There’s no transaction, network fee or permission to move funds.</p>
@@ -26,7 +26,7 @@ function usagePage(){
  <div class="uGrid"><div><strong>${days.reduce((s,d)=>s+d.count,0)}</strong> recorded events<p>From your last 250 activity entries. These are separate from AI requests.</p></div>
  <div class="uBars">${days.map(d=>'<div><small>'+d.count+'</small><i style="height:'+Math.max(2,Math.round(56*d.count/max))+'px"></i><span>'+esc(d.name)+'</span></div>').join('')}</div></div>
  <div class="uCounts"><span>Notes <b>${db.notes.length}</b></span><span>Watchlist <b>${db.watch.length}</b></span>${btn('Activity','Activity','Activity','outline')}</div></section>
- <details class="uLimits"><summary>What counts as a request?</summary><p>One request is counted when Pilot admits a chat message for processing. Stopping it or a provider error can still use that request. Looking up a token, reading a chat and checking Usage don’t count.</p><p>Guests share 10 requests per UTC day. Signed-in accounts get 10 each. All plans share a service limit of 30 requests per UTC day and 100 for the beta. The beta total doesn’t reset daily.</p></details>`
+ <details class="uLimits"><summary>What counts as a request?</summary><p>One request is counted when Pilot admits a chat message for processing. Stopping it or a provider error can still use that request. Looking up a token, reading a chat and checking Usage don’t count.</p><p>Guests share 50 requests per UTC day. Each standard GitHub account gets its own 10 requests per UTC day. Guest traffic and other accounts never use your personal allowance.</p></details>`
  function label(v){pick('#uHint').textContent=v}
  function wake(){if(!document.hidden&&!busy)refresh()}
  function walletUI(r){
@@ -81,12 +81,11 @@ function usagePage(){
   try{
    const r=await cloud('usage')
    if(!valid()||busy||r.github!==signed)return
-   const full=r.betaFull?'Beta budget reached':r.dailyFull?'Service daily limit reached':''
    const holder=r.state==='holder',left=Math.max(0,r.cap-r.used)
    const reset=new Date(r.reset).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZoneName:'short'})
-   pick('#uRead').innerHTML=`<div class="uTop"><h2>AI requests today</h2><span>${esc(full||(holder?'Unlimited':left+' remaining'))}</span></div>
+   pick('#uRead').innerHTML=`<div class="uTop"><h2>AI requests today</h2><span>${esc(holder?'Unlimited':left+' remaining')}</span></div>
    <div class="uNumber">${r.used}<span>${holder?' / ∞':' / '+r.cap}</span></div>
-   ${holder?'':'<div class="uTrack" aria-hidden="true">'+Array.from({length:r.cap},(_,i)=>'<i class="'+(i<r.used?'taken':'')+'"></i>').join('')+'</div>'}
+   ${holder?'':'<div class="uTrack" style="gap:'+(r.cap>10?2:5)+'px" aria-hidden="true">'+Array.from({length:r.cap},(_,i)=>'<i class="'+(i<r.used?'taken':'')+'"></i>').join('')+'</div>'}
    <div class="uReset"><span>${signed?'Your account':'Shared by all guests'}</span><span>Daily reset · ${esc(reset)}</span></div>`
    walletUI(r)
   }catch{if(valid()){pick('#uRead').textContent='Usage unavailable. Refresh to try again.';pick('#uStatus').textContent='Not checked';pick('#uWallet').textContent=''}}
