@@ -206,7 +206,7 @@ async function sendCloud(){
  $('#saveChat').disabled=true;$('#useMemo').disabled=true
  let output='',done=false,frame=0
  try{
-  const r=await cloud('chat',{text,save:saveChat,id:old?.id,rev:old?.rev,allow:true,memory:remember,memoryRev:identity.memoryRev,previous:saveChat?[]:turns.slice(-10)},abort.signal)
+  const r=await cloud('chat',{text,save:saveChat,id:old?.id,rev:old?.rev,allow:true,memory:remember,memoryRev:identity?.memoryRev,previous:saveChat?[]:turns.slice(-10)},abort.signal)
   const reader=r.body.pipeThrough(new TextDecoderStream()).getReader()
   let buf=''
   for(;;){
